@@ -1,0 +1,45 @@
+[project]
+name = "traffic-jam-detector"
+version = "0.1.0"
+description = "A real-time traffic congestion detection system using AI and YouTube video streams"
+authors = [
+    { name = "Your Name", email = "your.email@example.com" }
+]
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.8"
+dependencies = [
+    "opencv-python>=4.8.0",
+    "torch>=2.0.0",
+    "ultralytics>=8.0.0",
+    "yt-dlp>=2023.0.0",
+    "numpy>=1.24.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.0.0",
+    "black>=23.0.0",
+    "flake8>=6.0.0",
+]
+
+[project.scripts]
+traffic-jam-detector = "traffic_jam_detector:main"
+
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["traffic_jam_detector*"]
+
+[tool.black]
+line-length = 88
+target-version = ['py38']
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
